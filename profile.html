@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sedan:ital@0;1&display=swap" rel="stylesheet">
+  <title>Profile - Tiger Bites</title>
+</head>
+<body>
+  <header class="header">
+    <div class="nav-links">
+      <div class="nav-brand">
+        <img src="pictures/logo.JPG" alt="Tiger Bites logo" width="36" height="36" />
+        <h1 class="name">Tiger Bites</h1>
+      </div>
+      <nav class="right-links">
+        <a class="right" href="index.html">Home</a>
+        <a class="cart-icon" href="#" title="View Cart">
+          🛒 <span class="cart-count">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="profile-container">
+    <div class="profile-header">
+      <h1>My Profile</h1>
+    </div>
+
+    <div class="profile-section">
+      <h2>Account Information</h2>
+      <div class="profile-info">
+        <div class="info-item">
+          <div class="info-label">Name</div>
+          <div class="info-value" id="user-name">-</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">J-Number</div>
+          <div class="info-value" id="user-jnumber">-</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Email</div>
+          <div class="info-value" id="user-email">-</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Phone</div>
+          <div class="info-value" id="user-phone">-</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">Log Out</button>
+    </div>
+
+    <div class="profile-section">
+      <h2>Order History</h2>
+      <ul class="order-history" id="order-history">
+        <li class="empty-message">No orders yet. Start ordering to see your history!</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="cart-sidebar" class="cart-sidebar hidden">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items">
+      <p class="empty-cart">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <span id="cart-total">$0.00</span></div>
+      <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="pictures/logo.JPG" alt="Tiger Bites logo" width="30" height="30" />
+        <span>Tiger Bites</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Tiger Bites · Jackson State University. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function loadProfile() {
+      const currentUser = getCurrentUser();
+
+      if (!currentUser) {
+        alert('Please log in to view your profile.');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      document.getElementById('user-name').textContent = currentUser.name || '-';
+      document.getElementById('user-jnumber').textContent = currentUser.jnumber || '-';
+      document.getElementById('user-email').textContent = currentUser.email || '-';
+      document.getElementById('user-phone').textContent = currentUser.phone || '-';
+
+      const orderList = document.getElementById('order-history');
+
+      const historyKey = `tigerbites_orders_${currentUser.jnumber}`;
+      const history = JSON.parse(localStorage.getItem(historyKey) || '[]');
+
+      if (history.length > 0) {
+        orderList.innerHTML = history.map(order => `
+          <li class="order-item">
+            <div>
+              <div class="order-name">${order.name}</div>
+              <div class="order-count">Ordered ${order.count} time${order.count > 1 ? 's' : ''}</div>
+            </div>
+            <div class="order-price">$${order.price.toFixed(2)}</div>
+          </li>
+        `).join('');
+      }
+    }
+
+    function logout() {
+      if (confirm('Are you sure you want to log out?')) {
+        localStorage.removeItem('tigerbites_current_user');
+        window.location.href = 'index.html';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadProfile);
+  </script>
+</body>
+</html>

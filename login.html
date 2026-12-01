@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sedan:ital@0;1&display=swap" rel="stylesheet">
+  <title>Log In · Tiger Bites</title>
+</head>
+<body>
+  <header class="header">
+    <div class="nav-links">
+      <div class="nav-brand">
+        <img src="pictures/logo.JPG" alt="Tiger Bites logo" width="36" height="36" />
+        <h1 class="name">Tiger Bites</h1>
+      </div>
+      <nav class="right-links">
+        <a class="right" href="index.html">Home</a>
+        <a class="right nav-btn" href="signup.html">Sign Up</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <img src="pictures/logo.JPG" alt="Tiger Bites logo" />
+        <span>Tiger Bites</span>
+      </div>
+      <h2 class="auth-title">Welcome Back</h2>
+      <p class="auth-subtitle">Log in to your Tiger Bites account</p>
+
+      <div id="alert-box" class="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email">School Email Address</label>
+          <input type="email" id="email" placeholder="e.g. j00123456@students.jsums.edu" autocomplete="email" />
+          <div class="field-error" id="email-error">Must be a Jackson State University email (e.g. j00123456@students.jsums.edu).</div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" />
+            <button type="button" class="toggle-password" onclick="toggleVisibility('password', this)">👁</button>
+          </div>
+          <div class="field-error" id="password-error">Please enter your password.</div>
+        </div>
+
+        <div class="forgot-link">
+          <a href="#" onclick="handleForgot(event)">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="auth-btn">Log In</button>
+      </form>
+
+      <div class="auth-divider">or</div>
+
+      <div class="auth-switch">
+        Don't have an account? <a href="signup.html">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="reset-modal" class="modal-overlay hidden">
+    <div class="auth-card modal-card">
+      <h2 class="auth-title">Reset Password</h2>
+      <p class="auth-subtitle">Enter your email address and choose a new password</p>
+      <div id="reset-alert" class="alert"></div>
+      <form id="reset-form" novalidate>
+        <div class="form-group">
+          <label for="reset-email">School Email Address</label>
+          <input type="email" id="reset-email" placeholder="e.g. j00123456@students.jsums.edu" autocomplete="email" />
+          <div class="field-error" id="reset-email-error">Must be a Jackson State University email (e.g. j00123456@students.jsums.edu).</div>
+        </div>
+        <div class="form-group">
+          <label for="reset-password">New Password</label>
+          <div class="password-wrap">
+            <input type="password" id="reset-password" placeholder="At least 6 characters" autocomplete="new-password" />
+            <button type="button" class="toggle-password" onclick="toggleVisibility('reset-password', this)">👁</button>
+          </div>
+          <div class="field-error" id="reset-password-error">Password must be at least 6 characters.</div>
+        </div>
+        <div class="form-group">
+          <label for="reset-confirm">Confirm New Password</label>
+          <div class="password-wrap">
+            <input type="password" id="reset-confirm" placeholder="Re-enter new password" autocomplete="new-password" />
+            <button type="button" class="toggle-password" onclick="toggleVisibility('reset-confirm', this)">👁</button>
+          </div>
+          <div class="field-error" id="reset-confirm-error">Passwords do not match.</div>
+        </div>
+        <button type="submit" class="auth-btn">Reset Password</button>
+        <button type="button" class="auth-btn auth-btn-secondary" onclick="closeReset()">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="pictures/logo.JPG" alt="Tiger Bites logo" width="30" height="30" />
+        <span>Tiger Bites</span>
+      </div>
+      <p class="footer-copy">&copy; 2026 Tiger Bites · Jackson State University. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    function handleForgot(e) {
+      e.preventDefault();
+      document.getElementById('reset-modal').classList.remove('hidden');
+      document.getElementById('reset-alert').className = 'alert';
+      document.getElementById('reset-form').reset();
+    }
+
+    function closeReset() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    document.getElementById('reset-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById('reset-email').value.trim();
+      const password = document.getElementById('reset-password').value;
+      const confirm = document.getElementById('reset-confirm').value;
+
+      const valid = checkFields({
+        'reset-email': !isJsuEmail(email),
+        'reset-password': password.length < 6,
+        'reset-confirm': password !== confirm,
+      });
+      if (!valid) return;
+
+      const users = getUsers();
+      const idx = findUserIndexByEmail(users, email);
+
+      if (idx === -1) {
+        showAlert('No account found with that email address.', 'error', 'reset-alert');
+        return;
+      }
+
+      users[idx].password = password;
+      localStorage.setItem('tigerbites_users', JSON.stringify(users));
+
+      showAlert('Password reset! You can now log in.', 'success', 'reset-alert');
+      setTimeout(closeReset, 1800);
+    });
+
+    document.getElementById('reset-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeReset();
+    });
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      const valid = checkFields({
+        email: !isJsuEmail(email),
+        password: !password,
+      });
+      if (!valid) return;
+
+      const users = getUsers();
+      const user = users[findUserIndexByEmail(users, email)];
+
+      if (!user || user.password !== password) {
+        showAlert('Incorrect email or password. Please try again.', 'error');
+        return;
+      }
+
+      localStorage.setItem('tigerbites_current_user', JSON.stringify({ name: user.name, email: user.email, phone: user.phone, jnumber: user.jnumber }));
+      showAlert('Login successful! Redirecting...', 'success');
+      setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+    });
+  </script>
+</body>
+</html>

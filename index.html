@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sedan:ital@0;1&display=swap" rel="stylesheet">
+  <title>Tiger Bites</title>
+</head>
+
+<body>
+  <header class="header">
+    <div class="nav-links">
+      <div class="nav-brand">
+        <img src="pictures/logo.JPG" alt="Tiger Bites logo" width="36" height="36" />
+        <h1 class="name">Tiger Bites</h1>
+      </div>
+      <nav class="right-links">
+        <a class="right nav-btn" id="signup-btn" href="signup.html">Sign Up</a>
+        <a class="right nav-btn" id="login-btn" href="login.html">Log In</a>
+        <a class="right nav-btn hidden" id="profile-btn" href="profile.html"></a>
+        <a class="cart-icon" href="cart.html" title="View Cart">
+          🛒 <span class="cart-count">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-content">
+      <h2 class="hero-title">JSU Campus Food Ordering</h2>
+      <p class="hero-subtitle">Order from your favorite campus-affiliated restaurants amd avoid long waiting times.</p>
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search for a restaurant or dish..." />
+        <button onclick="searchRestaurants()">Search</button>
+      </div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="carousel hero-carousel">
+      <div class="carousel-track-container">
+        <div class="carousel-track">
+          <img src="pictures/icon.png" alt="Icon" class="carousel-slide carousel-contain">
+          <img src="pictures/Picture.jpeg" alt="Picture" class="carousel-slide">
+          <img src="pictures/food_1.jpg" alt="Food" class="carousel-slide">
+          <img src="pictures/lady.jpg" alt="Lady" class="carousel-slide">
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="how-it-works" class="how-it-works">
+    <h2 class="section-title">How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">🔍</div>
+        <h3>Browse</h3>
+        <p>Explore on-campus restaurants and their menus.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">🛒</div>
+        <h3>Order</h3>
+        <p>Add items to your cart and customize your order.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">💳</div>
+        <h3>Pay</h3>
+        <p>Pay securely with meal plan, card, or mobile pay.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">🍽️</div>
+        <h3>Enjoy</h3>
+        <p>Track your order in real-time and enjoy your meal.</p>
+      </div>
+    </div>
+  </section>
+  <section id="restaurants" class="restaurants-section">
+    <h2 class="section-title">On-Campus Restaurants</h2>
+    <div class="restaurant-grid" id="restaurant-grid">
+
+      <div class="restaurant-card" onclick="openMenu('Chick-fil-A')">
+        <div class="restaurant-img-wrap">
+          <img src="pictures/CFL/CFLA.png" alt="Chick-fil-A" />
+          <span class="restaurant-status open">Open</span>
+        </div>
+        <div class="restaurant-info">
+          <h3>Chick-fil-A</h3>
+          <p class="restaurant-meta">Sandwiches · $</p>
+          <p class="restaurant-rating">⭐ 5.0 &nbsp;·&nbsp; 5–7 min</p>
+        </div>
+      </div>
+      <div class="restaurant-card" onclick="openMenu('Fiesta Grill')">
+        <div class="restaurant-img-wrap">
+          <img src="pictures/FG/FG.png" alt="Fiesta Grill" />
+          <span class="restaurant-status open">Open</span>
+        </div>
+        <div class="restaurant-info">
+          <h3>Fiesta Grill</h3>
+          <p class="restaurant-meta">Mexican · Tacos · $</p>
+          <p class="restaurant-rating">⭐ 4.7 &nbsp;·&nbsp; 1-2 min</p>
+        </div>
+      </div>
+      <div class="restaurant-card" onclick="openMenu('Bistro\'s 1877')">
+        <div class="restaurant-img-wrap">
+          <img src="pictures/Bistro/Bstro.jpg" alt="Bistro's 1877" />
+          <span class="restaurant-status open">Open</span>
+        </div>
+        <div class="restaurant-info">
+          <h3>Bistro's 1877</h3>
+          <p class="restaurant-meta">Subs · Wraps · $</p>
+          <p class="restaurant-rating">⭐ 4.1 &nbsp;·&nbsp; 1–2 min</p>
+        </div>
+      </div>
+      <div class="restaurant-card" onclick="openMenu('China Kitchen')">
+        <div class="restaurant-img-wrap">
+          <img src="pictures/CK/chinalogo.jpg" alt="China Kitchen" />
+          <span class="restaurant-status open">Open</span>
+        </div>
+        <div class="restaurant-info">
+          <h3>China Kitchen</h3>
+          <p class="restaurant-meta">Chinese · $$</p>
+          <p class="restaurant-rating">⭐ 5.0 &nbsp;·&nbsp; 10–20 min</p>
+        </div>
+      </div>
+      <div class="restaurant-card" onclick="openMenu('Dr. Juice Cleanse')">
+        <div class="restaurant-img-wrap">
+          <img src="pictures/DJC/Logo.webp" alt="Dr. Juice Cleanse" />
+          <span class="restaurant-status closed">Closed</span>
+        </div>
+        <div class="restaurant-info">
+          <h3>Dr. Juice Cleanse</h3>
+          <p class="restaurant-meta">Health · Vegan · $$$</p>
+          <p class="restaurant-rating">⭐ 4.5 &nbsp;·&nbsp; 5–10 min</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="menu-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeMenu()">✕</button>
+      <h2 id="modal-restaurant-name"></h2>
+      <div class="menu-categories">
+        <button class="cat-btn active" onclick="filterCategory('all', this)">All</button>
+        <button class="cat-btn" onclick="filterCategory('entree', this)">Entrees</button>
+        <button class="cat-btn" onclick="filterCategory('drinks', this)">Drinks</button>
+        <button class="cat-btn" onclick="showReviews(this)">Reviews</button>
+      </div>
+      <div class="menu-grid" id="menu-grid"></div>
+      <div id="reviews-section" class="hidden">
+        <div id="reviews-list"></div>
+        <div id="review-form-wrap"></div>
+      </div>
+    </div>
+  </div>
+  <div id="modal-backdrop" class="modal-backdrop hidden" onclick="closeMenu()"></div>
+  <div id="cart-sidebar" class="cart-sidebar hidden">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items">
+      <p class="empty-cart">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <span id="cart-total">$0.00</span></div>
+      <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </div>
+  <section class="popular-section">
+    <h2 class="section-title">Popular Choices Right Now</h2>
+    <div class="popular-grid">
+      <div class="popular-card" onclick="quickAdd('Chick-fil-A Sandwich Meal', 8.49)">
+        <img src="pictures/CFL/CFCM.jpg" alt="Chick-fil-A Sandwich Meal" />
+        <div class="popular-info">
+          <span>Chick-fil-A Sandwich Meal</span>
+          <span class="popular-price">$8.49</span>
+        </div>
+        <button class="add-btn">+ Add</button>
+      </div>
+      <div class="popular-card" onclick="quickAdd('Spicy Chicken Sandwich Meal', 8.99)">
+        <img src="pictures/CFL/meal.jpeg" alt="Spicy Chicken Sandwich Meal" />
+        <div class="popular-info">
+          <span>Spicy Chicken Sandwich Meal</span>
+          <span class="popular-price">$8.99</span>
+        </div>
+        <button class="add-btn">+ Add</button>
+      </div>
+      <div class="popular-card" onclick="quickAdd('Burrito', 7.49)">
+        <img src="pictures/FG/MB.jpeg" alt="Burrito" />
+        <div class="popular-info">
+          <span>Burrito</span>
+          <span class="popular-price">$7.49</span>
+        </div>
+        <button class="add-btn">+ Add</button>
+      </div>
+      <div class="popular-card" onclick="quickAdd('Fried Catfish Plate', 11.99)">
+        <img src="pictures/Bistro/CFP.jpg" alt="Fried Catfish Plate" />
+        <div class="popular-info">
+          <span>Fried Catfish Plate</span>
+          <span class="popular-price">$11.99</span>
+        </div>
+        <button class="add-btn">+ Add</button>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="pictures/logo.JPG" alt="Tiger Bites logo" width="30" height="30" />
+        <span>Tiger Bites</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Tiger Bites · Jackson State University. All rights reserved.</p>
+    </div>
+  </footer>
+  <script src="carousel.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

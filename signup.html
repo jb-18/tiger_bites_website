@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sedan:ital@0;1&display=swap" rel="stylesheet">
+  <title>Sign Up · Tiger Bites</title>
+</head>
+<body>
+  <header class="header">
+    <div class="nav-links">
+      <div class="nav-brand">
+        <img src="pictures/logo.JPG" alt="Tiger Bites logo" width="36" height="36" />
+        <h1 class="name">Tiger Bites</h1>
+      </div>
+      <nav class="right-links">
+        <a class="right" href="index.html">Home</a>
+        <a class="right nav-btn" href="login.html">Log In</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <img src="pictures/logo.JPG" alt="Tiger Bites logo" />
+        <span>Tiger Bites</span>
+      </div>
+      <h2 class="auth-title">Create an Account</h2>
+      <p class="auth-subtitle">Join JSU's campus food delivery service</p>
+
+      <div id="alert-box" class="alert"></div>
+
+      <form id="signup-form" novalidate>
+        <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" placeholder="e.g. Baki Hanma" autocomplete="name" />
+          <div class="field-error" id="fullname-error">Please enter your full name.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">School Email Address</label>
+          <input type="email" id="email" placeholder="e.g. j00123456@students.jsums.edu" autocomplete="email" />
+          <div class="field-error" id="email-error">Must be a Jackson State University email (e.g. j00123456@students.jsums.edu).</div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number (Optional)</label>
+          <input type="tel" id="phone" placeholder="e.g. (123) 456-7890" autocomplete="tel" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" placeholder="At least 6 characters" autocomplete="new-password" />
+            <button type="button" class="toggle-password" onclick="toggleVisibility('password', this)">👁</button>
+          </div>
+          <div class="field-error" id="password-error">Password must be at least 6 characters.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password">Confirm Password</label>
+          <div class="password-wrap">
+            <input type="password" id="confirm-password" placeholder="Re-enter your password" autocomplete="new-password" />
+            <button type="button" class="toggle-password" onclick="toggleVisibility('confirm-password', this)">👁</button>
+          </div>
+          <div class="field-error" id="confirm-password-error">Passwords do not match.</div>
+        </div>
+
+        <button type="submit" class="auth-btn">Create Account</button>
+      </form>
+
+      <div class="auth-divider">or</div>
+
+      <div class="auth-switch">
+        Already have an account? <a href="login.html">Log In</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="pictures/logo.JPG" alt="Tiger Bites logo" width="30" height="30" />
+        <span>Tiger Bites</span>
+      </div>
+      <p class="footer-copy">&copy; 2026 Tiger Bites · Jackson State University. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    document.getElementById('signup-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const phone = document.getElementById('phone').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm-password').value;
+
+      const valid = checkFields({
+        fullname: !name,
+        email: !isJsuEmail(email),
+        password: password.length < 6,
+        'confirm-password': password !== confirm,
+      });
+      if (!valid) return;
+
+      const jnumber = email.split('@')[0];
+      const users = getUsers();
+
+      if (findUserIndexByEmail(users, email) !== -1) {
+        showAlert('An account with that email already exists. Try logging in.', 'error');
+        return;
+      }
+
+      users.push({ name, email, phone, jnumber, password });
+      localStorage.setItem('tigerbites_users', JSON.stringify(users));
+      localStorage.setItem('tigerbites_current_user', JSON.stringify({ name, email, phone, jnumber }));
+
+      showAlert('Account created! Redirecting...', 'success');
+      setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+    });
+  </script>
+</body>
+</html>

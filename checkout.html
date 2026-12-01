@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sedan:ital@0;1&display=swap" rel="stylesheet">
+  <title>Checkout - Tiger Bites</title>
+</head>
+<body class="checkout-page">
+  <header class="header">
+    <div class="nav-links">
+      <div class="nav-brand">
+        <img src="pictures/logo.JPG" alt="Tiger Bites logo" width="36" height="36" />
+        <h1 class="name">Tiger Bites</h1>
+      </div>
+      <nav class="right-links">
+        <a class="right" href="index.html">Home</a>
+        <a class="right nav-btn hidden" id="profile-btn" href="profile.html"></a>
+
+      </nav>
+    </div>
+  </header>
+
+  <div class="checkout-wrapper">
+    <div class="checkout-header">
+      <h1>Checkout</h1>
+      <p class="secure-text">
+        <span>Secure Checkout</span>
+      </p>
+    </div>
+
+    <div class="checkout-container">
+      <div class="checkout-left">
+
+
+        <div class="checkout-section">
+          <div class="section-header">
+            <span class="section-number">1</span>
+            <h2>Payment Method</h2>
+          </div>
+          <div class="payment-methods">
+            <div class="payment-option" onclick="selectPayment('tigerbucks')">
+              <input type="radio" name="payment" id="payment-tigerbucks" value="tigerbucks">
+              <label class="payment-label" for="payment-tigerbucks">Tiger Bucks</label>
+            </div>
+            <div class="payment-option" onclick="selectPayment('card')">
+              <input type="radio" name="payment" id="payment-card" value="card">
+              <label class="payment-label" for="payment-card">Credit or Debit Card</label>
+            </div>
+            <div class="payment-option" onclick="selectPayment('paypal')">
+              <input type="radio" name="payment" id="payment-paypal" value="paypal">
+              <label class="payment-label" for="payment-paypal">PayPal</label>
+            </div>
+            <div class="payment-option" onclick="selectPayment('applepay')">
+              <input type="radio" name="payment" id="payment-applepay" value="applepay">
+              <label class="payment-label" for="payment-applepay">Apple Pay</label>
+            </div>
+          </div>
+
+          <div id="form-tigerbucks" class="payment-form">
+            <div class="tigerbucks-badge">
+              <div class="email" id="tigerbucks-email">-</div>
+              <div class="balance" id="tigerbucks-balance">$500.00</div>
+              <div class="balance-label">Available Balance</div>
+            </div>
+          </div>
+
+          <div id="form-card" class="payment-form">
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="card-number">Card Number</label>
+                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+              </div>
+              <div class="form-row">
+                <div class="input-group">
+                  <label for="card-expiry">Expiration Date</label>
+                  <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5">
+                </div>
+                <div class="input-group">
+                  <label for="card-cvv">CVV</label>
+                  <input type="text" id="card-cvv" placeholder="123" maxlength="4">
+                  <div class="input-helper">3-4 digits on back of card</div>
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="card-name">Cardholder Name</label>
+                <input type="text" id="card-name" placeholder="Name on card">
+              </div>
+              <div class="input-group">
+                <label for="card-zip">Billing ZIP Code</label>
+                <input type="text" id="card-zip" placeholder="12345" maxlength="5">
+              </div>
+            </div>
+          </div>
+
+          <div id="form-paypal" class="payment-form">
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="paypal-email">PayPal Email</label>
+                <input type="email" id="paypal-email" placeholder="your-email@example.com">
+              </div>
+            </div>
+          </div>
+
+          <div id="form-applepay" class="payment-form">
+            <div class="tigerbucks-badge">
+              <div class="applepay-title">Apple Pay</div>
+              <div class="applepay-note">You'll be prompted to authorize payment using Face ID, Touch ID, or your device passcode.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkout-right">
+        <div class="order-summary">
+          <h3>Order Summary</h3>
+          <div class="order-items" id="order-items"></div>
+
+          <div class="order-summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal">$0.00</span>
+          </div>
+          <div class="order-summary-row">
+            <span>Tax (8%)</span>
+            <span id="tax">$0.00</span>
+          </div>
+          <div class="order-summary-row total">
+            <span>Total</span>
+            <span id="total">$0.00</span>
+          </div>
+
+          <button class="place-order-btn" id="place-order-btn" onclick="placeOrder()" disabled>
+            Complete Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="pictures/logo.JPG" alt="Tiger Bites logo" width="30" height="30" />
+        <span>Tiger Bites</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Tiger Bites · Jackson State University. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let currentUser = null;
+    let selectedPaymentMethod = null;
+    const TAX_RATE = 0.08;
+
+    function init() {
+      currentUser = getCurrentUser();
+
+      if (!currentUser) {
+        alert('Please log in to checkout.');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      cart = JSON.parse(localStorage.getItem('tigerbites_cart') || '[]');
+
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        window.location.href = 'index.html';
+        return;
+      }
+
+      const tigerBucksEmail = document.getElementById('tigerbucks-email');
+      if (tigerBucksEmail) {
+        tigerBucksEmail.textContent = currentUser.email || '';
+      }
+
+      renderOrderSummary();
+      setupEventListeners();
+    }
+
+    function renderOrderSummary() {
+      const itemsContainer = document.getElementById('order-items');
+
+      const groupedItems = {};
+      cart.forEach(item => {
+        if (groupedItems[item.name]) {
+          groupedItems[item.name].qty++;
+          groupedItems[item.name].total += item.price;
+        } else {
+          groupedItems[item.name] = { name: item.name, price: item.price, qty: 1, total: item.price };
+        }
+      });
+
+      itemsContainer.innerHTML = Object.values(groupedItems).map(item => `
+        <div class="order-item">
+          <div class="item-details">
+            <div class="item-name">${item.name}</div>
+            <div class="item-qty">Qty: ${item.qty}</div>
+          </div>
+          <div class="item-price">$${item.total.toFixed(2)}</div>
+        </div>
+      `).join('');
+
+      updateTotals();
+    }
+
+    function getOrderTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+      const tax = subtotal * TAX_RATE;
+      return { subtotal, tax, total: subtotal + tax };
+    }
+
+    function updateTotals() {
+      const { subtotal, tax, total } = getOrderTotals();
+
+      document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+      document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+    }
+
+    function selectPayment(method) {
+      selectedPaymentMethod = method;
+
+      document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('selected'));
+      document.getElementById('payment-' + method).checked = true;
+      document.getElementById('payment-' + method).parentElement.classList.add('selected');
+
+      document.querySelectorAll('.payment-form').forEach(el => el.classList.remove('active'));
+      const formElement = document.getElementById('form-' + method);
+      if (formElement) {
+        formElement.classList.add('active');
+      }
+
+      validateForm();
+    }
+
+    function validateForm() {
+      let isValid = true;
+
+      if (!selectedPaymentMethod) {
+        isValid = false;
+      } else if (selectedPaymentMethod === 'card') {
+        const cardNumber = document.getElementById('card-number').value.replace(/\s/g, '');
+        const expiry = document.getElementById('card-expiry').value;
+        const cvv = document.getElementById('card-cvv').value;
+        const name = document.getElementById('card-name').value.trim();
+        const zip = document.getElementById('card-zip').value.trim();
+
+        if (!/^\d{16}$/.test(cardNumber) || !/^\d{2}\/\d{2}$/.test(expiry) ||
+            !/^\d{3,4}$/.test(cvv) || !name || !/^\d{5}$/.test(zip)) {
+          isValid = false;
+        }
+      } else if (selectedPaymentMethod === 'paypal') {
+        const email = document.getElementById('paypal-email').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          isValid = false;
+        }
+      }
+
+      document.getElementById('place-order-btn').disabled = !isValid;
+    }
+
+    function placeOrder() {
+      const orderId = 'TB' + Date.now();
+      const { subtotal, tax, total } = getOrderTotals();
+
+      const historyKey = `tigerbites_orders_${currentUser.jnumber}`;
+      const history = JSON.parse(localStorage.getItem(historyKey) || '[]');
+
+      cart.forEach(item => {
+        const existing = history.find(h => h.name === item.name);
+        if (existing) {
+          existing.count = (existing.count || 1) + 1;
+        } else {
+          history.push({ name: item.name, price: item.price, count: 1 });
+        }
+      });
+
+      localStorage.setItem(historyKey, JSON.stringify(history));
+
+      const itemsList = cart.map(item => `${item.name} - $${item.price.toFixed(2)}`).join('\n');
+      const receiptContent = `
+Tiger Bites - Order Receipt
+
+Order ID: ${orderId}
+Date: ${new Date().toLocaleString()}
+
+Customer: ${currentUser.name || currentUser.jnumber}
+Email: ${currentUser.email}
+
+Items:
+${itemsList}
+
+Subtotal: $${subtotal.toFixed(2)}
+Tax (8%): $${tax.toFixed(2)}
+Total: $${total.toFixed(2)}
+
+Payment Method: ${selectedPaymentMethod}
+
+Thank you for your order!
+      `;
+
+      console.log('Sending receipt to:', currentUser.email);
+      console.log(receiptContent);
+
+      localStorage.removeItem('tigerbites_cart');
+
+      alert(`Order Completed Successfully!\n\nOrder ID: ${orderId}\nTotal: $${total.toFixed(2)}\n\nA receipt has been sent to ${currentUser.email}`);
+      window.location.href = 'index.html';
+    }
+
+    function setupEventListeners() {
+      const cardNumber = document.getElementById('card-number');
+      cardNumber?.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+        if (value.length > 16) value = value.slice(0, 16);
+        e.target.value = value.match(/.{1,4}/g)?.join(' ') || value;
+        validateForm();
+      });
+
+      const expiry = document.getElementById('card-expiry');
+      expiry?.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length > 4) value = value.slice(0, 4);
+        if (value.length >= 2) {
+          value = value.slice(0, 2) + '/' + value.slice(2, 4);
+        }
+        e.target.value = value;
+        validateForm();
+      });
+
+      const cvv = document.getElementById('card-cvv');
+      cvv?.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length > 4) value = value.slice(0, 4);
+        e.target.value = value;
+        validateForm();
+      });
+
+      const zip = document.getElementById('card-zip');
+      zip?.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length > 5) value = value.slice(0, 5);
+        e.target.value = value;
+        validateForm();
+      });
+
+      document.getElementById('card-name')?.addEventListener('input', validateForm);
+      document.getElementById('paypal-email')?.addEventListener('input', validateForm);
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

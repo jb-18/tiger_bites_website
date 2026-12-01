@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sedan:ital@0;1&display=swap" rel="stylesheet">
+  <title>Contact Us · Tiger Bites</title>
+</head>
+
+<body>
+  <header class="header">
+    <div class="nav-links">
+      <div class="nav-brand">
+        <img src="pictures/logo.JPG" alt="Tiger Bites logo" width="36" height="36" />
+        <h1 class="name">Tiger Bites</h1>
+      </div>
+      <nav class="right-links">
+        <a class="right" href="index.html">Home</a>
+        <a class="right nav-btn" id="signup-btn" href="signup.html">Sign Up</a>
+        <a class="right nav-btn" id="login-btn" href="login.html">Log In</a>
+        <a class="right nav-btn hidden" id="profile-btn" href="profile.html"></a>
+        <a class="cart-icon" href="#" title="View Cart">
+          🛒 <span class="cart-count">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contact-page">
+    <div class="contact-wrapper">
+      <h2 class="section-title team-title">Meet the Team</h2>
+      <p class="team-intro">TigerBites was built by these four students with passion and dedication. See the contact information for each developer below if you'd like to get in touch.</p>
+
+      <div class="team-grid">
+        <div class="dev-card">
+          <div class="dev-avatar">BA</div>
+          <h3 class="dev-name">Binyam Assefa</h3>
+          <span class="dev-role">Cybersecurity Lead</span>
+          <hr class="dev-divider">
+          <ul class="dev-contact">
+            <li><a href="mailto:j00960969@students.jsums.edu">j00960969@students.jsums.edu</a></li>
+            <li><a href="https://github.com/benji0925" target="_blank" rel="noopener">Github: Benji0925</a></li>
+          </ul>
+        </div>
+
+        <div class="dev-card">
+          <div class="dev-avatar">AB</div>
+          <h3 class="dev-name">Akiria Brown</h3>
+          <span class="dev-role">Software Engineer Lead</span>
+          <hr class="dev-divider">
+          <ul class="dev-contact">
+            <li><a href="mailto:J00989680@students.jsums.edu">J00989680@students.jsums.edu</a></li>
+            <li><a href="https://github.com/Akirab" target="_blank" rel="noopener">GitHub: Akiriab</a></li>
+          </ul>
+        </div>
+
+        <div class="dev-card">
+          <div class="dev-avatar">AN</div>
+          <h3 class="dev-name">Amaru Nicholson</h3>
+          <span class="dev-role">Database Lead</span>
+          <hr class="dev-divider">
+          <ul class="dev-contact">
+            <li><a href="mailto:j01003200@students.jsums.edu">J01003200@students.jsums.edu</a></li>
+            <li><a href="https://github.com/AmaruRu" target="_blank" rel="noopener">GitHub: AmaruRu</a></li>
+          </ul>
+        </div>
+
+        <div class="dev-card">
+          <div class="dev-avatar">JB</div>
+          <h3 class="dev-name">Jalyn Brown</h3>
+          <span class="dev-role">Programming Lead</span>
+          <hr class="dev-divider">
+          <ul class="dev-contact">
+            <li><a href="mailto:j00939610@students.jsums.edu">J00939610@students.jsums.edu</a></li>
+            <li><a href="https://github.com/jb-18" target="_blank" rel="noopener">GitHub: jb-18</a></li>
+          </ul>
+        </div>
+        <div class="team-footer">
+            <p>Any questions or feedback? Feel free to reach out to the official Tiger Bites email at <a href="mailto:tigerbitesjsu@gmail.com">Tigerbitesjsu@gmail.com</a>.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="cart-sidebar" class="cart-sidebar hidden">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items">
+      <p class="empty-cart">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <span id="cart-total">$0.00</span></div>
+      <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="pictures/logo.JPG" alt="Tiger Bites logo" width="30" height="30" />
+        <span>Tiger Bites</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Tiger Bites · Jackson State University. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
